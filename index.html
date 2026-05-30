@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم برو - منصة الكورسات والخدمات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="#courses" onclick="closeMobileMenu()"><i class="fas fa-graduation-cap"></i> الكورسات</a></li>
+            <li><a href="#services" onclick="closeMobileMenu()"><i class="fas fa-briefcase"></i> الخدمات</a></li>
+            <li><a href="#payment" onclick="closeMobileMenu()"><i class="fas fa-credit-card"></i> الدفع</a></li>
+            <li><a href="#testimonials" onclick="closeMobileMenu()"><i class="fas fa-star"></i> التقييمات</a></li>
+            <li><a href="#" onclick="openPaymentModal(); closeMobileMenu(); return false;"><i class="fas fa-shopping-cart"></i> سلة المشتريات</a></li>
+            <li><a href="#" onclick="openCertificateModal(); closeMobileMenu(); return false;"><i class="fas fa-certificate"></i> شهاداتي</a></li>
+        </ul>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-rocket"></i>
+                تعلم برو
+            </a>
+            <ul class="nav-links">
+                <li><a href="#courses">الكورسات</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#payment">الدفع</a></li>
+                <li><a href="#testimonials">التقييمات</a></li>
+                <li><a href="#" onclick="openCertificateModal(); return false;"><i class="fas fa-certificate"></i> شهاداتي</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openLoginModal()">تسجيل الدخول</button>
+                <button class="btn btn-primary" onclick="openRegisterModal()">سجل مجاناً</button>
+                <button class="cart-btn" onclick="openPaymentModal()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="openMobileMenu()"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-fire"></i>
+                    أكثر من 50,000 طالب يثقون بنا
+                </div>
+                <h1 class="hero-title">
+                    طور مهاراتك مع <span>أفضل الخبراء</span> في الوطن العربي
+                </h1>
+                <p class="hero-desc">
+                    كورسات احترافية وخدمات متخصصة في البرمجة، التصميم، التسويق، والأعمال. تعلم بسرعة، اشتغل باحترافية، وحقق دخل إضافي.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+                        <i class="fas fa-play-circle"></i>
+                        ابدأ رحلتك التعليمية
+                    </button>
+                    <button class="btn btn-outline btn-lg" onclick="openPaymentModal()">
+                        <i class="fas fa-credit-card"></i>
+                        جرب الدفع الآمن
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">+500</span>
+                        <span class="stat-label">كورس احترافي</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+50K</span>
+                        <span class="stat-label">طالب ناجح</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+200</span>
+                        <span class="stat-label">مدرب خبير</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="طلاب يتعلمون">
+                    <div class="hero-image-overlay"></div>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <div class="fc-icon purple"><i class="fas fa-check"></i></div>
+                    <div class="fc-content">
+                        <h4>تم إتمام الكورس</h4>
+                        <p>أحمد محمد - React.js</p>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div class="fc-icon green"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="fc-content">
+                        <h4>تم الدفع بنجاح</h4>
+                        <p>$99 - كورس UI/UX</p>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-3">
+                    <div class="fc-icon orange"><i class="fas fa-users"></i></div>
+                    <div class="fc-content">
+                        <h4>+1,200 طالب</h4>
+                        <p>انضموا هذا الشهر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن كورس، خدمة، أو مهارة...">
+            </div>
+            <button class="btn btn-primary search-btn" onclick="performSearch()">
+                <i class="fas fa-search"></i>
+                بحث
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag"><i class="fas fa-th-large"></i> التصنيفات</div>
+            <h2 class="section-title">اختار مجالك وابدأ التعلم</h2>
+            <p class="section-desc">مجموعة متنوعة من التصنيفات تغطي أهم المجالات المطلوبة في سوق العمل</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card animate-on-scroll" onclick="filterCourses('programming')">
+                <div class="cat-icon code"><i class="fas fa-code"></i></div>
+                <div class="cat-name">برمجة وتطوير</div>
+                <div class="cat-count">+120 كورس</div>
+            </div>
+            <div class="category-card animate-on-scroll" onclick="filterCourses('design')">
+                <div class="cat-icon design"><i class="fas fa-palette"></i></div>
+                <div class="cat-name">تصميم وإبداع</div>
+                <div class="cat-count">+85 كورس</div>
+            </div>
+            <div class="category-card animate-on-scroll" onclick="filterCourses('marketing')">
+                <div class="cat-icon marketing"><i class="fas fa-bullhorn"></i></div>
+                <div class="cat-name">تسويق رقمي</div>
+                <div class="cat-count">+65 كورس</div>
+            </div>
+            <div class="category-card animate-on-scroll" onclick="filterCourses('business')">
+                <div class="cat-icon business"><i class="fas fa-chart-line"></i></div>
+                <div class="cat-name">أعمال وريادة</div>
+                <div class="cat-count">+45 كورس</div>
+            </div>
+            <div class="category-card animate-on-scroll" onclick="filterCourses('language')">
+                <div class="cat-icon lang"><i class="fas fa-language"></i></div>
+                <div class="cat-name">لغات وترجمة</div>
+                <div class="cat-count">+30 كورس</div>
+            </div>
+            <div class="category-card animate-on-scroll" onclick="filterCourses('photo')">
+                <div class="cat-icon photo"><i class="fas fa-camera"></i></div>
+                <div class="cat-name">تصوير ومونتاج</div>
+                <div class="cat-count">+25 كورس</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section" id="courses">
+        <div class="courses-header">
+            <div>
+                <div class="section-tag"><i class="fas fa-graduation-cap"></i> الكورسات</div>
+                <h2 class="section-title">أشهر الكورسات</h2>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(this, 'all')">الكل</button>
+                <button class="tab" onclick="switchTab(this, 'programming')">برمجة</button>
+                <button class="tab" onclick="switchTab(this, 'design')">تصميم</button>
+                <button class="tab" onclick="switchTab(this, 'marketing')">تسويق</button>
+            </div>
+        </div>
+        <div class="courses-grid" id="coursesGrid">
+            <!-- Course cards will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag"><i class="fas fa-briefcase"></i> الخدمات</div>
+            <h2 class="section-title">خدمات احترافية تلبي احتياجاتك</h2>
+            <p class="section-desc">خدمات متخصصة من خبراء معتمدين في مختلف المجالات</p>
+        </div>
+        <div class="services-grid" id="servicesGrid">
+            <!-- Service cards will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment">
+        <div class="payment-container">
+            <div class="payment-content">
+                <div class="section-tag"><i class="fas fa-shield-alt"></i> الدفع الآمن</div>
+                <h2 class="section-title">ادفع بأمان مع أفضل بوابات الدفع</h2>
+                <p class="section-desc">نوفر لك تجربة دفع سلسة وآمنة 100% مع تشفير SSL وتوافق PCI DSS</p>
+                <div class="payment-features">
+                    <div class="payment-feature">
+                        <div class="pf-icon"><i class="fas fa-lock"></i></div>
+                        <div class="pf-text">
+                            <h4>تشفير 256-bit</h4>
+                            <p>جميع البيانات مشفرة ومحمية بالكامل</p>
+                        </div>
+                    </div>
+                    <div class="payment-feature">
+                        <div class="pf-icon"><i class="fas fa-undo"></i></div>
+                        <div class="pf-text">
+                            <h4>ضمان استرداد الأموال</h4>
+                            <p>استرداد كامل خلال 30 يوم إذا لم تكن راضياً</p>
+                        </div>
+                    </div>
+                    <div class="payment-feature">
+                        <div class="pf-icon"><i class="fas fa-clock"></i></div>
+                        <div class="pf-text">
+                            <h4>دفع فوري</h4>
+                            <p>احصل على الكورس/الخدمة فوراً بعد الدفع</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-logos">
+                    <div class="payment-logo"><i class="fab fa-cc-visa" style="color:#1A1F71"></i> Visa</div>
+                    <div class="payment-logo"><i class="fab fa-cc-mastercard" style="color:#EB001B"></i> Mastercard</div>
+                    <div class="payment-logo"><i class="fab fa-cc-paypal" style="color:#003087"></i> PayPal</div>
+                    <div class="payment-logo"><i class="fas fa-mobile-alt" style="color:#10B981"></i> Fawry</div>
+                </div>
+            </div>
+            <div class="payment-card-demo">
+                <div class="credit-card">
+                    <div class="cc-chip"></div>
+                    <div class="cc-number">**** **** **** 4582</div>
+                    <div class="cc-details">
+                        <div>
+                            <div class="cc-label">حامل البطاقة</div>
+                            <div class="cc-value">MOHAMED AHMED</div>
+                        </div>
+                        <div>
+                            <div class="cc-label">تاريخ الانتهاء</div>
+                            <div class="cc-value">12/28</div>
+                        </div>
+                        <div class="cc-logo"><i class="fab fa-cc-visa"></i></div>
+                    </div>
+                </div>
+                <div class="payment-form-demo">
+                    <h4><i class="fas fa-credit-card"></i> نموذج الدفع التجريبي</h4>
+                    <div class="form-row">
+                        <input type="text" class="form-input" placeholder="رقم البطاقة" value="4532 **** **** 4582">
+                        <input type="text" class="form-input" placeholder="الاسم على البطاقة" value="MOHAMED AHMED">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" class="form-input" placeholder="MM/YY" value="12/28">
+                        <input type="text" class="form-input" placeholder="CVC" value="***">
+                    </div>
+                    <button class="btn btn-secondary pay-demo-btn" onclick="simulatePayment()">
+                        <i class="fas fa-lock"></i> ادفع $148 بأمان
+                    </button>
+                    <div class="secure-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        مشفر بـ 256-bit SSL | متوافق مع PCI DSS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-box animate-on-scroll">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="number" data-target="500">+500</span>
+                <span class="label">كورس احترافي</span>
+            </div>
+            <div class="stat-box animate-on-scroll">
+                <i class="fas fa-users"></i>
+                <span class="number" data-target="50000">+50K</span>
+                <span class="label">طالب ناجح</span>
+            </div>
+            <div class="stat-box animate-on-scroll">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span class="number" data-target="200">+200</span>
+                <span class="label">مدرب خبير</span>
+            </div>
+            <div class="stat-box animate-on-scroll">
+                <i class="fas fa-star"></i>
+                <span class="number" data-target="4.9">4.9</span>
+                <span class="label">متوسط التقييم</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag"><i class="fas fa-comments"></i> آراء العملاء</div>
+            <h2 class="section-title">ماذا يقول طلابنا؟</h2>
+            <p class="section-desc">تجارب حقيقية من طلاب حققوا أحلامهم معنا</p>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+            <!-- Testimonials populated by JS -->
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container animate-on-scroll">
+            <div class="section-tag"><i class="fas fa-rocket"></i> انضم الآن</div>
+            <h2 class="section-title">ابدأ رحلتك نحو النجاح اليوم</h2>
+            <p class="section-desc">
+                سجل مجاناً واحصل على خصم 20% على أول كورس أو خدمة. فرصتك للتعلم والتطوير تبدأ من هنا.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary btn-lg" onclick="openRegisterModal()">
+                    <i class="fas fa-user-plus"></i>
+                    سجل مجاناً
+                </button>
+                <button class="btn btn-outline btn-lg" onclick="openPaymentModal()">
+                    <i class="fas fa-eye"></i>
+                    شاهد الكورسات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-rocket"></i>
+                    تعلم برو
+                </a>
+                <p>
+                    منصة تعليمية متكاملة تقدم كورسات وخدمات احترافية في مختلف المجالات. نساعدك على تطوير مهاراتك وتحقيق أحلامك المهنية.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>الكورسات</h4>
+                <ul>
+                    <li><a href="#">برمجة وتطوير</a></li>
+                    <li><a href="#">تصميم وإبداع</a></li>
+                    <li><a href="#">تسويق رقمي</a></li>
+                    <li><a href="#">أعمال وريادة</a></li>
+                    <li><a href="#">لغات وترجمة</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>الخدمات</h4>
+                <ul>
+                    <li><a href="#">تطوير مواقع</a></li>
+                    <li><a href="#">تصميم هوية</a></li>
+                    <li><a href="#">إدارة إعلانات</a></li>
+                    <li><a href="#">إنتاج فيديو</a></li>
+                    <li><a href="#">استشارات</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="#">مركز المساعدة</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 تعلم برو. جميع الحقوق محفوظة.</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fab fa-cc-paypal" title="PayPal"></i>
+                <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+                <i class="fas fa-shield-alt" title="SSL Secure"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> إتمام عملية الشراء</h3>
+                <button class="modal-close" onclick="closePaymentModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-summary">
+                    <h4 style="margin-bottom:20px;font-weight:700;"><i class="fas fa-receipt"></i> ملخص الطلب</h4>
+                    <div id="cartItems">
+                        <!-- Cart items populated by JS -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>المجموع الفرعي</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>الخصم (20%)</span>
+                            <span style="color:var(--secondary);" id="discount">-$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>الضريبة (14%)</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>الإجمالي</span>
+                            <span style="color:var(--primary);" id="total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-payment">
+                    <h4 style="margin-bottom:20px;font-weight:700;"><i class="fas fa-credit-card"></i> طريقة الدفع</h4>
+                    <div class="payment-methods-tabs">
+                        <button class="pm-tab active" onclick="switchPaymentMethod(this, 'card')">
+                            <i class="fas fa-credit-card" style="color:var(--primary)"></i>
+                            <span>بطاقة ائتمان</span>
+                        </button>
+                        <button class="pm-tab" onclick="switchPaymentMethod(this, 'paypal')">
+                            <i class="fab fa-paypal" style="color:#003087"></i>
+                            <span>PayPal</span>
+                        </button>
+                        <button class="pm-tab" onclick="switchPaymentMethod(this, 'fawry')">
+                            <i class="fas fa-mobile-alt" style="color:var(--secondary)"></i>
+                            <span>Fawry</span>
+                        </button>
+                    </div>
+                    <div class="card-form active" id="cardForm">
+                        <div class="form-group">
+                            <label>رقم البطاقة</label>
+                            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                            <div class="card-error" id="cardNumberError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>الاسم على البطاقة</label>
+                            <input type="text" id="cardName" placeholder="MOHAMED AHMED">
+                            <div class="card-error" id="cardNameError"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>تاريخ الانتهاء</label>
+                                <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7">
+                                <div class="card-error" id="cardExpiryError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>CVC / CVV</label>
+                                <input type="text" id="cardCvc" placeholder="123" maxlength="4">
+                                <div class="card-error" id="cardCvcError"></div>
+                            </div>
+                        </div>
+                        <div class="save-card">
+                            <input type="checkbox" id="saveCard">
+                            <label for="saveCard">احفظ البطاقة للمشتريات المستقبلية</label>
+                        </div>
+                        <button class="btn btn-secondary pay-now-btn" onclick="processPayment()">
+                            <i class="fas fa-lock"></i> ادفع الآن
+                        </button>
+                    </div>
+                    <div class="card-form" id="paypalForm">
+                        <div style="text-align:center;padding:40px 20px;">
+                            <i class="fab fa-paypal" style="font-size:4rem;color:#003087;margin-bottom:20px;"></i>
+                            <p style="color:var(--text-light);margin-bottom:24px;">سيتم تحويلك إلى PayPal لإتمام عملية الدفع بأمان</p>
+                            <button class="btn btn-primary pay-now-btn" style="background:#003087;" onclick="processPayPalPayment()">
+                                <i class="fab fa-paypal"></i> الدفع عبر PayPal
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-form" id="fawryForm">
+                        <div style="text-align:center;padding:40px 20px;">
+                            <i class="fas fa-mobile-alt" style="font-size:4rem;color:var(--secondary);margin-bottom:20px;"></i>
+                            <p style="color:var(--text-light);margin-bottom:24px;">ادفع كاش من أي منفذ Fawry أو عبر المحفظة الإلكترونية</p>
+                            <button class="btn btn-secondary pay-now-btn" onclick="processFawryPayment()">
+                                <i class="fas fa-qrcode"></i> إنشاء كود الدفع
+                            </button>
+                        </div>
+                    </div>
+                    <div class="secure-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>جميع المعاملات مشفرة بـ 256-bit SSL | متوافق مع PCI DSS Level 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal" style="max-width:450px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h3>
+                <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="padding:32px;">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary pay-now-btn" onclick="loginUser()">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <p style="text-align:center;margin-top:16px;color:var(--text-light);font-size:0.9rem;">
+                    ليس لديك حساب؟ <a href="#" onclick="closeLoginModal(); openRegisterModal(); return false;" style="color:var(--primary);font-weight:700;">سجل الآن</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal" style="max-width:450px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> إنشاء حساب جديد</h3>
+                <button class="modal-close" onclick="closeRegisterModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="padding:32px;">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="regName" placeholder="محمد أحمد">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary pay-now-btn" onclick="registerUser()">
+                    <i class="fas fa-user-plus"></i> إنشاء الحساب
+                </button>
+                <p style="text-align:center;margin-top:16px;color:var(--text-light);font-size:0.9rem;">
+                    لديك حساب بالفعل؟ <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" style="color:var(--primary);font-weight:700;">تسجيل الدخول</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="modal-overlay" id="certificateModal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-certificate"></i> شهادات الإجتياز</h3>
+                <button class="modal-close" onclick="closeCertificateModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="padding:32px;">
+                <div id="certificateList">
+                    <!-- Certificates populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Preview Modal -->
+    <div class="modal-overlay" id="certificatePreviewModal">
+        <div class="modal" style="max-width:900px; background:transparent; box-shadow:none;">
+            <div style="text-align:right; margin-bottom:10px;">
+                <button class="modal-close" onclick="closeCertificatePreviewModal()" style="background:white;"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="certificatePreviewContainer">
+                <!-- Certificate preview populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">تم بنجاح!</span>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="alertModal">
+        <div class="modal" style="max-width:400px;">
+            <div style="padding:32px; text-align:center;">
+                <div id="alertIcon" style="font-size:3rem; margin-bottom:16px;"></div>
+                <h3 id="alertTitle" style="margin-bottom:12px;"></h3>
+                <p id="alertMessage" style="color:var(--text-light); margin-bottom:24px;"></p>
+                <button class="btn btn-primary" onclick="closeAlertModal()" style="width:100%;">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
